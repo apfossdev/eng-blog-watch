@@ -1,0 +1,51 @@
+name: Check engineering blogs
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 00:30 UTC = 06:00 IST daily (GitHub may delay runs 10-30 min)
+  workflow_dispatch:
+    inputs:
+      test_mode:
+        description: "Pretend the newest post of every source is new (proves the alert works)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: check-blogs
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check feeds
+        run: |
+          python3 check_feeds.py ${{ inputs.test_mode && '--test-mode' || '' }}
+
+      - name: Open issue for new posts
+        if: hashFiles('new_posts.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="New engineering posts — $(TZ=Asia/Kolkata date +'%a %d %b %Y')"
+          [ "${{ inputs.test_mode }}" = "true" ] && title="[TEST] $title"
+          gh issue create --title "$title" --body-file new_posts.md
+
+      - name: Save state
+        run: |
+          git config user.name "eng-blog-watch[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/seen.json
+          if git diff --cached --quiet; then
+            echo "No state change"
+          else
+            git commit -m "Update seen posts"
+            git push
+          fi

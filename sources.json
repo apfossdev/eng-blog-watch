@@ -1,0 +1,13 @@
+[
+  {"name": "GitHub Engineering (Infrastructure)", "type": "rss", "url": "https://github.blog/engineering/infrastructure/feed/"},
+  {"name": "LinkedIn Engineering (Infrastructure)", "type": "html", "url": "https://www.linkedin.com/blog/engineering/infrastructure", "link_pattern": "/blog/engineering/[a-z0-9-]+/[a-z0-9-]+"},
+  {"name": "Spotify Engineering", "type": "rss", "url": "https://engineering.atspotify.com/feed/"},
+  {"name": "Stripe Dev Blog", "type": "rss", "url": "https://stripe.dev/blog/feed.xml"},
+  {"name": "Engineering at Meta", "type": "rss", "url": "https://engineering.fb.com/feed/"},
+  {"name": "Cloudflare Blog", "type": "rss", "url": "https://blog.cloudflare.com/rss/"},
+  {"name": "Uber Engineering", "type": "rss", "url": "https://www.uber.com/blog/engineering/rss/"},
+  {"name": "OpenAI News", "type": "rss", "url": "https://openai.com/news/rss.xml"},
+  {"name": "Airbnb Engineering", "type": "rss", "url": "https://medium.com/feed/airbnb-engineering"},
+  {"name": "Netflix TechBlog", "type": "rss", "url": "https://netflixtechblog.com/feed"},
+  {"name": "Anthropic Engineering", "type": "html", "url": "https://www.anthropic.com/engineering", "link_pattern": "/engineering/[A-Za-z0-9-]+"}
+]

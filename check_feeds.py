@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Check engineering blogs for new posts. Stdlib only.
+
+Usage: check_feeds.py [--sources sources.json] [--state state/seen.json]
+                      [--out new_posts.md] [--test-mode]
+
+- First time a source is seen, its current posts are recorded silently (no backlog flood).
+- New posts after that are written to --out (markdown). Exit code is always 0 unless the
+  script itself crashes; per-source failures are recorded and reported.
+- --test-mode forgets the newest post of every source before comparing, so a run
+  produces a sample alert to prove the pipeline works end to end.
+"""
+import argparse
+import html
+import json
+import os
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from urllib.parse import urljoin
+
+UA = "Mozilla/5.0 (compatible; eng-blog-watch/1.0; +https://github.com/apfossdev/eng-blog-watch)"
+MAX_NEW_PER_SOURCE = 10
+MAX_SEEN_PER_SOURCE = 300
+FAIL_ALERT_THRESHOLD = 3  # alert once at this many consecutive failures, then weekly
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def local(tag):
+    return tag.rsplit("}", 1)[-1]
+
+
+def parse_rss(text):
+    """Return [(link, title)] newest-first as listed by the feed (RSS 2.0 or Atom)."""
+    root = ET.fromstring(text)
+    items = []
+    for el in root.iter():
+        if local(el.tag) not in ("item", "entry"):
+            continue
+        title, link = "", ""
+        for child in el:
+            name = local(child.tag)
+            if name == "title":
+                title = (child.text or "").strip()
+            elif name == "link":
+                href = child.attrib.get("href")
+                if href and (child.attrib.get("rel", "alternate") == "alternate"):
+                    link = href.strip()
+                elif child.text and not link:
+                    link = child.text.strip()
+        if link:
+            items.append((link, html.unescape(title) or link))
+    return items
+
+
+def parse_html(text, base_url, pattern):
+    """Scrape links matching pattern. Order of first appearance is kept."""
+    rx = re.compile(r'<a\b[^>]*?href="([^"#?]*)"[^>]*>(.*?)</a>', re.S | re.I)
+    want = re.compile(pattern)
+    seen, items = set(), []
+    for href, inner in rx.findall(text):
+        if not want.search(href):
+            continue
+        link = urljoin(base_url, href).rstrip("/")
+        if link in seen or link.rstrip("/") == base_url.rstrip("/"):
+            continue
+        seen.add(link)
+        label = html.unescape(re.sub(r"<[^>]+>", " ", inner))
+        label = re.sub(r"\s+", " ", label).strip()
+        items.append((link, label or link.rsplit("/", 1)[-1].replace("-", " ")))
+    return items
+
+
+def load_json(path, default):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sources", default="sources.json")
+    ap.add_argument("--state", default="state/seen.json")
+    ap.add_argument("--out", default="new_posts.md")
+    ap.add_argument("--test-mode", action="store_true")
+    args = ap.parse_args()
+
+    sources = load_json(args.sources, [])
+    state = load_json(args.state, {})
+    report, failing, total_new = [], [], 0
+
+    for src in sources:
+        name = src["name"]
+        entry = state.get(name, {"seen": [], "fails": 0})
+        try:
+            text = fetch(src["url"])
+            if src["type"] == "rss":
+                items = parse_rss(text)
+            else:
+                items = parse_html(text, src["url"], src["link_pattern"])
+            if not items:
+                raise ValueError("fetched OK but found 0 posts (feed/page format changed?)")
+        except Exception as e:  # per-source isolation
+            entry["fails"] = entry.get("fails", 0) + 1
+            entry["last_error"] = f"{type(e).__name__}: {e}"[:300]
+            state[name] = entry
+            print(f"[FAIL] {name}: {entry['last_error']}", file=sys.stderr)
+            if entry["fails"] == FAIL_ALERT_THRESHOLD or (entry["fails"] > FAIL_ALERT_THRESHOLD and entry["fails"] % 7 == 0):
+                failing.append((name, entry["fails"], entry["last_error"]))
+            continue
+
+        entry["fails"] = 0
+        entry.pop("last_error", None)
+        first_run = not entry.get("seen")
+        seen = list(entry.get("seen", []))
+        if args.test_mode and seen:
+            seen = [s for s in seen if s != items[0][0]]
+        seen_set = set(seen)
+        new = [(l, t) for l, t in items if l not in seen_set]
+        print(f"[OK] {name}: {len(items)} posts, {0 if first_run else len(new)} new")
+
+        if not first_run and new:
+            total_new += len(new)
+            report.append(f"### {name}")
+            report += [f"- [{t}]({l})" for l, t in new[:MAX_NEW_PER_SOURCE]]
+            if len(new) > MAX_NEW_PER_SOURCE:
+                report.append(f"- …and {len(new) - MAX_NEW_PER_SOURCE} more")
+            report.append("")
+
+        merged = [l for l, _ in items] + [s for s in entry.get("seen", []) if s not in {l for l, _ in items}]
+        entry["seen"] = merged[:MAX_SEEN_PER_SOURCE]
+        state[name] = entry
+
+    if failing:
+        report.append("### Sources failing repeatedly")
+        report += [f"- **{n}** — {c} runs in a row: `{err}`" for n, c, err in failing]
+        report.append("")
+
+    os.makedirs(os.path.dirname(args.state) or ".", exist_ok=True)
+    with open(args.state, "w") as f:
+        json.dump(state, f, indent=1, sort_keys=True)
+
+    if report:
+        with open(args.out, "w") as f:
+            f.write("\n".join(report))
+        print(f"{total_new} new post(s); report written to {args.out}")
+    elif os.path.exists(args.out):
+        os.remove(args.out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
