@@ -15,7 +15,7 @@
   ]
  },
  "Anthropic Engineering": {
-  "fails": 2,
+  "fails": 3,
   "last_error": "ValueError: fetched OK but found 0 posts (feed/page format changed?)",
   "seen": []
  },
@@ -74,7 +74,7 @@
   ]
  },
  "LinkedIn Engineering (Infrastructure)": {
-  "fails": 2,
+  "fails": 3,
   "last_error": "ValueError: fetched OK but found 0 posts (feed/page format changed?)",
   "seen": []
  },
