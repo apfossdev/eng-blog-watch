@@ -22,7 +22,8 @@ from urllib.parse import urljoin
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 eng-blog-watch/1.0"
 MAX_NEW_PER_SOURCE = 10
-MAX_SEEN_PER_SOURCE = 300
+MAX_SEEN_PER_SOURCE = 500
+MAX_ITEMS_PER_SOURCE = 60  # only the newest N posts of a source are considered (big archive feeds)
 FAIL_ALERT_THRESHOLD = 3  # alert once at this many consecutive failures, then weekly
 
 
@@ -98,7 +99,13 @@ def parse_sitemap(text, pattern):
 
 
 def debug_dump(name, text):
-    hrefs = re.findall(r'href="([^"#]{4,120})"', text)
+    hrefs = re.findall(r'href="([^"#]{4,160})"', text)
+    locs = re.findall(r"<loc>([^<]+)</loc>", text)
+    if locs:
+        eng = [l for l in locs if "engineer" in l.lower()]
+        print(f"[DEBUG] {name}: {len(locs)} locs, {len(eng)} with 'engineer': {eng[:15]}", file=sys.stderr)
+    blog = [h for h in dict.fromkeys(hrefs) if "blog/engineering" in h]
+    print(f"[DEBUG] {name}: blog hrefs ({len(blog)}): {blog[25:90]}", file=sys.stderr)
     print(f"[DEBUG] {name}: {len(text)} bytes; head={text[:200]!r}", file=sys.stderr)
     print(f"[DEBUG] {name}: {len(hrefs)} hrefs; sample={hrefs[:25]}", file=sys.stderr)
 
@@ -137,6 +144,7 @@ def main():
             if not items:
                 debug_dump(name, text)
                 raise ValueError("fetched OK but found 0 posts (feed/page format changed?)")
+            items = items[:MAX_ITEMS_PER_SOURCE]
         except Exception as e:  # per-source isolation
             entry["fails"] = entry.get("fails", 0) + 1
             entry["last_error"] = f"{type(e).__name__}: {e}"[:300]
