@@ -53,8 +53,9 @@
  },
  {
   "name": "Anthropic Engineering",
-  "type": "sitemap",
-  "url": "https://www.anthropic.com/sitemap.xml",
-  "link_pattern": "/engineering/[A-Za-z0-9-]+$"
+  "type": "regex",
+  "url": "https://www.anthropic.com/engineering",
+  "url_template": "https://www.anthropic.com/engineering/{slug}",
+  "item_regex": "\\\\\"title\\\\\":\\\\\"(?P<title>.*?)\\\\\",\\\\\"slug\\\\\":\\{\\\\\"current\\\\\":\\\\\"(?P<slug>[A-Za-z0-9-]+)\\\\\"\\},\\\\\"articleType\\\\\":\\\\\"[^\\\\]*\\\\\",\\\\\"publishedOn\\\\\":\\\\\"(?P<date>[0-9-]{10})\\\\\",\\\\\"category\\\\\":\\\\\"Engineering\\\\\""
  }
 ]

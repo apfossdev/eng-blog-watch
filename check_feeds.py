@@ -98,6 +98,17 @@ def parse_sitemap(text, pattern):
     return [(loc, loc.rsplit("/", 1)[-1].replace("-", " ")) for _, loc in rows]
 
 
+def parse_regex(text, src):
+    """Posts embedded as JSON in a page. item_regex needs named groups: slug, title, date."""
+    rx = re.compile(src["item_regex"])
+    rows = {}
+    for m in rx.finditer(text):
+        g = m.groupdict()
+        rows[g["slug"]] = (g.get("date", ""), g.get("title", g["slug"]))
+    ordered = sorted(rows.items(), key=lambda kv: kv[1][0], reverse=True)
+    return [(src["url_template"].format(slug=slug), html.unescape(title)) for slug, (_, title) in ordered]
+
+
 def debug_dump(name, text):
     hrefs = re.findall(r'href="([^"#]{4,160})"', text)
     locs = re.findall(r"<loc>([^<]+)</loc>", text)
@@ -166,6 +177,8 @@ def main():
             text = fetch(src["url"])
             if src["type"] == "rss":
                 items = parse_rss(text)
+            elif src["type"] == "regex":
+                items = parse_regex(text, src)
             elif src["type"] == "sitemap":
                 items = parse_sitemap(text, src["link_pattern"])
             else:
