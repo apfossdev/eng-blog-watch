@@ -133,6 +133,13 @@ def probe(urls):
         links = list(dict.fromkeys(re.findall(r"/(?:blog/)?engineering/[A-Za-z0-9_/-]{3,90}", body)))
         print(f"[PROBE] {u} -> {status} {ct} {len(body)}B head={body[:150]!r}")
         print(f"[PROBE]   engineering-ish paths ({len(links)}): {links[:40]}")
+        for rx in os.environ.get("PROBE_GREP", "").split("||"):
+            if not rx:
+                continue
+            ms = list(re.finditer(rx, body))
+            print(f"[PROBE]   grep {rx!r}: {len(ms)} matches")
+            for m in ms[:3]:
+                print(f"[PROBE]     ...{body[max(0, m.start()-150):m.end()+200]!r}")
         print(f"[PROBE]   lastBuildDate/pubDate: {re.findall(r'<(?:lastBuildDate|pubDate)>([^<]+)<', body)[:2]}")
 
 

@@ -13,6 +13,10 @@ on:
         description: "Debug: space-separated URLs to inspect instead of running the check"
         type: string
         default: ""
+      probe_grep:
+        description: "Debug: regexes (separated by ||) to show context for in probed pages"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -31,6 +35,8 @@ jobs:
 
       - name: Probe URLs (debug)
         if: inputs.probe_urls != ''
+        env:
+          PROBE_GREP: ${{ inputs.probe_grep }}
         run: python3 check_feeds.py --probe ${{ inputs.probe_urls }}
 
       - name: Check feeds
