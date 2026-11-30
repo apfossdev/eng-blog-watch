@@ -9,6 +9,10 @@ on:
         description: "Pretend the newest post of every source is new (proves the alert works)"
         type: boolean
         default: false
+      probe_urls:
+        description: "Debug: space-separated URLs to inspect instead of running the check"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -25,7 +29,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Probe URLs (debug)
+        if: inputs.probe_urls != ''
+        run: python3 check_feeds.py --probe ${{ inputs.probe_urls }}
+
       - name: Check feeds
+        if: inputs.probe_urls == ''
         run: |
           python3 check_feeds.py ${{ inputs.test_mode && '--test-mode' || '' }}
 
@@ -39,6 +48,7 @@ jobs:
           gh issue create --title "$title" --body-file new_posts.md
 
       - name: Save state
+        if: inputs.probe_urls == ''
         run: |
           git config user.name "eng-blog-watch[bot]"
           git config user.email "actions@users.noreply.github.com"

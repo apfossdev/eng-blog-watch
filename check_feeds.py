@@ -118,13 +118,35 @@ def load_json(path, default):
         return default
 
 
+def probe(urls):
+    """Debug helper: report status/size/structure for candidate URLs."""
+    for u in urls:
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read().decode("utf-8", errors="replace")
+                ct = r.headers.get("Content-Type")
+                status = r.status
+        except Exception as e:
+            print(f"[PROBE] {u} -> {type(e).__name__}: {e}")
+            continue
+        links = list(dict.fromkeys(re.findall(r"/(?:blog/)?engineering/[A-Za-z0-9_/-]{3,90}", body)))
+        print(f"[PROBE] {u} -> {status} {ct} {len(body)}B head={body[:150]!r}")
+        print(f"[PROBE]   engineering-ish paths ({len(links)}): {links[:40]}")
+        print(f"[PROBE]   lastBuildDate/pubDate: {re.findall(r'<(?:lastBuildDate|pubDate)>([^<]+)<', body)[:2]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--probe", nargs="*", help="debug: inspect these URLs and exit")
     ap.add_argument("--sources", default="sources.json")
     ap.add_argument("--state", default="state/seen.json")
     ap.add_argument("--out", default="new_posts.md")
     ap.add_argument("--test-mode", action="store_true")
     args = ap.parse_args()
+    if args.probe is not None:
+        probe(args.probe)
+        return 0
 
     sources = load_json(args.sources, [])
     state = load_json(args.state, {})
