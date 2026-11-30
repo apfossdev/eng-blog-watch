@@ -20,14 +20,14 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin
 
-UA = "Mozilla/5.0 (compatible; eng-blog-watch/1.0; +https://github.com/apfossdev/eng-blog-watch)"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 eng-blog-watch/1.0"
 MAX_NEW_PER_SOURCE = 10
 MAX_SEEN_PER_SOURCE = 300
 FAIL_ALERT_THRESHOLD = 3  # alert once at this many consecutive failures, then weekly
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/xml,application/rss+xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
@@ -77,6 +77,32 @@ def parse_html(text, base_url, pattern):
     return items
 
 
+def parse_sitemap(text, pattern):
+    """Posts from a sitemap.xml: <loc> matching pattern, newest <lastmod> first."""
+    root = ET.fromstring(text)
+    want = re.compile(pattern)
+    rows = []
+    for url in root.iter():
+        if local(url.tag) != "url":
+            continue
+        loc = lastmod = ""
+        for c in url:
+            if local(c.tag) == "loc":
+                loc = (c.text or "").strip().rstrip("/")
+            elif local(c.tag) == "lastmod":
+                lastmod = (c.text or "").strip()
+        if loc and want.search(loc):
+            rows.append((lastmod, loc))
+    rows.sort(reverse=True)
+    return [(loc, loc.rsplit("/", 1)[-1].replace("-", " ")) for _, loc in rows]
+
+
+def debug_dump(name, text):
+    hrefs = re.findall(r'href="([^"#]{4,120})"', text)
+    print(f"[DEBUG] {name}: {len(text)} bytes; head={text[:200]!r}", file=sys.stderr)
+    print(f"[DEBUG] {name}: {len(hrefs)} hrefs; sample={hrefs[:25]}", file=sys.stderr)
+
+
 def load_json(path, default):
     try:
         with open(path) as f:
@@ -104,9 +130,12 @@ def main():
             text = fetch(src["url"])
             if src["type"] == "rss":
                 items = parse_rss(text)
+            elif src["type"] == "sitemap":
+                items = parse_sitemap(text, src["link_pattern"])
             else:
                 items = parse_html(text, src["url"], src["link_pattern"])
             if not items:
+                debug_dump(name, text)
                 raise ValueError("fetched OK but found 0 posts (feed/page format changed?)")
         except Exception as e:  # per-source isolation
             entry["fails"] = entry.get("fails", 0) + 1
