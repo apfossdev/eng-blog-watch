@@ -6,9 +6,9 @@
  },
  {
   "name": "LinkedIn Engineering (Infrastructure)",
-  "type": "html",
-  "url": "https://www.linkedin.com/blog/engineering/infrastructure",
-  "link_pattern": "/blog/engineering/[a-z0-9-]+/[a-z0-9-]+"
+  "type": "sitemap",
+  "url": "https://www.linkedin.com/blog/engineering/infrastructure/sitemap.xml",
+  "link_pattern": "/blog/engineering/infrastructure/[a-z0-9-]+$"
  },
  {
   "name": "Spotify Engineering",
