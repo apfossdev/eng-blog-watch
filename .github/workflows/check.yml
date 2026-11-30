@@ -53,6 +53,15 @@ jobs:
           [ "${{ inputs.test_mode }}" = "true" ] && title="[TEST] $title"
           gh issue create --title "$title" --body-file new_posts.md
 
+      - name: Heartbeat issue (nothing new)
+        if: inputs.probe_urls == '' && hashFiles('new_posts.md') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="✅ Checked blogs — nothing new ($(TZ=Asia/Kolkata date +'%a %d %b %Y'))"
+          url=$(gh issue create --title "$title" --body-file heartbeat.md)
+          gh issue close "$url" --reason completed
+
       - name: Save state
         if: inputs.probe_urls == ''
         run: |

@@ -169,6 +169,7 @@ def main():
     sources = load_json(args.sources, [])
     state = load_json(args.state, {})
     report, failing, total_new = [], [], 0
+    ok_lines = []
 
     for src in sources:
         name = src["name"]
@@ -205,6 +206,7 @@ def main():
         seen_set = set(seen)
         new = [(l, t) for l, t in items if l not in seen_set]
         print(f"[OK] {name}: {len(items)} posts, {0 if first_run else len(new)} new")
+        ok_lines.append(f"- ✅ {name}")
 
         if not first_run and new:
             total_new += len(new)
@@ -226,6 +228,13 @@ def main():
     os.makedirs(os.path.dirname(args.state) or ".", exist_ok=True)
     with open(args.state, "w") as f:
         json.dump(state, f, indent=1, sort_keys=True)
+
+    with open("heartbeat.md", "w") as f:
+        f.write(f"Daily check ran fine. {len(ok_lines)}/{len(sources)} sources reachable, no new posts.\n\n")
+        f.write("\n".join(ok_lines))
+        for n, c, err in failing:
+            f.write(f"\n- ❌ {n} ({c} runs failing)")
+        f.write("\n")
 
     if report:
         with open(args.out, "w") as f:
