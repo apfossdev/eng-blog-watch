@@ -41,6 +41,7 @@
  "Cloudflare Blog": {
   "fails": 0,
   "seen": [
+   "https://blog.cloudflare.com/pq-is-still-safe/",
    "https://blog.cloudflare.com/search-for-agents/",
    "https://blog.cloudflare.com/probing-dns-at-cloudflare/",
    "https://blog.cloudflare.com/ruby2shell-waf-protection/",
@@ -176,12 +177,13 @@
   "fails": 0,
   "seen": [
    "https://openai.com/business/customer-stories/netomi-2026",
+   "https://openai.com/index/people-must-remain-in-control-of-the-future",
    "https://openai.com/business/customer-stories/smart-biz-it-dots",
    "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
    "https://openai.com/index/searching-for-distant-planets-with-astra",
-   "https://openai.com/business/customer-stories/ifood",
-   "https://openai.com/business/customer-stories/clay-plugins-openai",
    "https://openai.com/business/customer-stories/intentful-dots",
+   "https://openai.com/business/customer-stories/clay-plugins-openai",
+   "https://openai.com/business/customer-stories/ifood",
    "https://openai.com/index/introducing-shirudo",
    "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
    "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
@@ -190,10 +192,10 @@
    "https://openai.com/business/customer-stories/hebbia",
    "https://openai.com/index/introducing-medchembench",
    "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
-   "https://openai.com/business/learn/pr-scans-demo",
    "https://openai.com/business/learn/deploying-daybreak-red",
-   "https://openai.com/business/learn/codex-security-plugin-demo",
+   "https://openai.com/business/learn/pr-scans-demo",
    "https://openai.com/business/learn/daybreak-blue-onboarding-demo",
+   "https://openai.com/business/learn/codex-security-plugin-demo",
    "https://openai.com/index/the-silent-consensus",
    "https://openai.com/business/customer-stories/sumitomo-life",
    "https://openai.com/index/research-acceleration-jagged-frontier",
@@ -490,6 +492,7 @@
  "Stripe Dev Blog": {
   "fails": 0,
   "seen": [
+   "https://stripe.dev/blog/transcending-borders-stripes-global-money-management-platform",
    "https://stripe.dev/blog/learning-from-explanations",
    "https://stripe.dev/blog/stripe-integration-evals-methodology",
    "https://stripe.dev/blog/billing-customizations-change-how-discounts-are-applied",
