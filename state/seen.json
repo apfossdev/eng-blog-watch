@@ -41,6 +41,7 @@
  "Cloudflare Blog": {
   "fails": 0,
   "seen": [
+   "https://blog.cloudflare.com/varlock-joins-cloudflare/",
    "https://blog.cloudflare.com/pq-is-still-safe/",
    "https://blog.cloudflare.com/search-for-agents/",
    "https://blog.cloudflare.com/probing-dns-at-cloudflare/",
@@ -81,6 +82,16 @@
  "GitHub Engineering (Infrastructure)": {
   "fails": 0,
   "seen": [
+   "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+   "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+   "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+   "https://blog.github.com/news-insights/company-news/art-of-play-in-the-age-of-ai/",
+   "https://blog.github.com/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
+   "https://blog.github.com/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/",
+   "https://blog.github.com/open-source/maintainers/the-best-things-in-open-source-are-built-together/",
+   "https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
+   "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/",
+   "https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/",
    "https://github.blog/engineering/infrastructure/how-github-uses-ebpf-to-improve-deployment-safety/",
    "https://github.blog/engineering/infrastructure/when-protections-outlive-their-purpose-a-lesson-on-managing-defense-systems-at-scale/",
    "https://github.blog/engineering/infrastructure/how-github-engineers-tackle-platform-problems/",
@@ -96,6 +107,7 @@
  "LinkedIn Engineering (Infrastructure)": {
   "fails": 0,
   "seen": [
+   "https://www.linkedin.com/blog/engineering/infrastructure/liger-kernel-towards-a-multi-dsl-kernel-library",
    "https://www.linkedin.com/blog/engineering/infrastructure/the-database-pin-zero-downtime-database-migrations-with-strong-read-after-write-consistency",
    "https://www.linkedin.com/blog/engineering/infrastructure/composable-torch-dataloader-a-high-performance-modular-dataloader-for-pytorch",
    "https://www.linkedin.com/blog/engineering/infrastructure/how-linkedin-runs-compute-self-managed-kubernetes-on-500000-bare-metal-servers",
@@ -176,6 +188,10 @@
  "OpenAI News": {
   "fails": 0,
   "seen": [
+   "https://openai.com/index/the-demand-for-frontier-intelligence",
+   "https://openai.com/index/expanding-our-salesforce-partnership",
+   "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+   "https://openai.com/index/openai-aws-reinvent-2026",
    "https://openai.com/business/customer-stories/netomi-2026",
    "https://openai.com/index/people-must-remain-in-control-of-the-future",
    "https://openai.com/business/customer-stories/smart-biz-it-dots",
