@@ -1,17 +1,26 @@
 # eng-blog-watch
 
-Checks a list of engineering blogs every day at ~06:00 IST and opens a GitHub issue
-(you get an email) when any of them publishes something new.
+Watches 11 engineering blogs and sends **one daily digest issue (= one email)** with up to
+3 picks relevant to a DevOps / SRE / platform / infrastructure engineer.
 
-- `sources.json` — blogs to watch (`rss` feeds, or `html` scrape with a link regex)
-- `check_feeds.py` — stdlib-only checker; remembers seen posts in `state/seen.json`
-- `.github/workflows/check.yml` — daily cron + manual run
+## How it works
+`.github/workflows/check.yml` (daily cron + manual run) → `check_feeds.py`:
+1. fetch every source in `sources.json` (`rss`, `sitemap`, `html`, `regex` types)
+2. diff against `state/seen.json` (first sighting of a source is seeded silently)
+3. triage new posts: **AI** (Anthropic API, `ANTHROPIC_API_KEY` repo secret, model
+   `claude-haiku-5-5`, override with `TRIAGE_MODEL`) → falls back to **keyword scoring** on any failure
+4. open the digest issue; picks (score >= 6, max 3) stay open, no-pick digests auto-close (email still sent)
+5. commit `state/seen.json` and `archive/YYYY-MM.jsonl` (every new post with score/tags/reason)
 
-## Behaviour
-- First run records current posts silently (no backlog flood).
-- A source that fails 3 runs in a row is listed in the next issue.
-- Manual run: Actions → "Check engineering blogs" → Run workflow. Tick `test_mode`
-  to get a sample issue proving the alert path works.
+The digest ends with a health line (sources OK / failing) and which triage method ran.
 
-## Adding or filtering sources
-Edit `sources.json`. Later, a keyword filter for infra topics can go in `check_feeds.py`.
+## Setup
+- Repo secret `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions). Without it the
+  keyword fallback is used. Set a spend limit on the key.
+- Manual run: Actions → "Check engineering blogs" → Run workflow. `test_mode` treats the newest
+  post of every source as new (issue is titled `[TEST]`, nothing is archived).
+- Debug a source: run with `probe_urls` (and optional `probe_grep` regexes).
+
+## Tuning
+Edit the regexes / `SOURCE_PRIOR` / `MAX_PICKS` / `PICK_THRESHOLD` at the top of `check_feeds.py`,
+or the system prompt for AI triage. Add blogs in `sources.json`.

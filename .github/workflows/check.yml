@@ -2,11 +2,11 @@ name: Check engineering blogs
 
 on:
   schedule:
-    - cron: "30 0 * * *"   # 00:30 UTC = 06:00 IST daily (GitHub may delay runs 10-30 min)
+    - cron: "17 0 * * *"   # 00:17 UTC = 05:47 IST daily (GitHub may delay scheduled runs)
   workflow_dispatch:
     inputs:
       test_mode:
-        description: "Pretend the newest post of every source is new (proves the alert works)"
+        description: "Treat the newest post of every source as new (proves triage + email work)"
         type: boolean
         default: false
       probe_urls:
@@ -39,38 +39,37 @@ jobs:
           PROBE_GREP: ${{ inputs.probe_grep }}
         run: python3 check_feeds.py --probe ${{ inputs.probe_urls }}
 
-      - name: Check feeds
+      - name: Check feeds and triage
         if: inputs.probe_urls == ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           python3 check_feeds.py ${{ inputs.test_mode && '--test-mode' || '' }}
 
-      - name: Open issue for new posts
-        if: hashFiles('new_posts.md') != ''
+      # One digest issue per run = one email. If this step fails, state is not saved,
+      # so the same posts are retried on the next run instead of being lost.
+      - name: Open digest issue
+        if: inputs.probe_urls == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          title="New engineering posts — $(TZ=Asia/Kolkata date +'%a %d %b %Y')"
-          [ "${{ inputs.test_mode }}" = "true" ] && title="[TEST] $title"
-          gh issue create --title "$title" --body-file new_posts.md
+          url=$(gh issue create --title "$(cat digest_title.txt)" --body-file digest.md)
+          echo "Created $url"
+          # Digests with no picks are just a heartbeat: close them right away (email still sent).
+          if [ "$(cat digest_picks.txt)" = "0" ]; then
+            gh issue close "$url" --reason completed
+          fi
 
-      - name: Heartbeat issue (nothing new)
-        if: inputs.probe_urls == '' && hashFiles('new_posts.md') == ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          title="✅ Checked blogs — nothing new ($(TZ=Asia/Kolkata date +'%a %d %b %Y'))"
-          url=$(gh issue create --title "$title" --body-file heartbeat.md)
-          gh issue close "$url" --reason completed
-
-      - name: Save state
+      - name: Save state and archive
         if: inputs.probe_urls == ''
         run: |
           git config user.name "eng-blog-watch[bot]"
           git config user.email "actions@users.noreply.github.com"
           git add state/seen.json
+          [ -d archive ] && git add archive/
           if git diff --cached --quiet; then
             echo "No state change"
           else
-            git commit -m "Update seen posts"
+            git commit -m "Update seen posts and archive"
             git push
           fi
