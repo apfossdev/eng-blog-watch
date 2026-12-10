@@ -76,6 +76,7 @@
  "Engineering at Meta": {
   "fails": 0,
   "seen": [
+   "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
    "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/",
    "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/",
    "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
@@ -95,6 +96,7 @@
  "GitHub Engineering (Infrastructure)": {
   "fails": 0,
   "seen": [
+   "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
    "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
    "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
    "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
@@ -207,7 +209,10 @@
  "OpenAI News": {
   "fails": 0,
   "seen": [
+   "https://openai.com/index/investing-in-san-francisco-housing",
    "https://openai.com/index/honoring-human-rights-defenders",
+   "https://openai.com/policies/au-privacy-information",
+   "https://openai.com/index/reconstructing-molecular-structures-with-ai",
    "https://openai.com/index/violence-interventions-in-chatgpt",
    "https://openai.com/index/mazda-openai-automotive-design-astra",
    "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
@@ -233,9 +238,9 @@
    "https://openai.com/business/customer-stories/smart-biz-it-dots",
    "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
    "https://openai.com/index/searching-for-distant-planets-with-astra",
-   "https://openai.com/business/customer-stories/clay-plugins-openai",
-   "https://openai.com/business/customer-stories/intentful-dots",
    "https://openai.com/business/customer-stories/ifood",
+   "https://openai.com/business/customer-stories/intentful-dots",
+   "https://openai.com/business/customer-stories/clay-plugins-openai",
    "https://openai.com/index/introducing-shirudo",
    "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
    "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
@@ -244,10 +249,10 @@
    "https://openai.com/business/customer-stories/hebbia",
    "https://openai.com/index/introducing-medchembench",
    "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
-   "https://openai.com/business/learn/pr-scans-demo",
    "https://openai.com/business/learn/deploying-daybreak-red",
    "https://openai.com/business/learn/codex-security-plugin-demo",
    "https://openai.com/business/learn/daybreak-blue-onboarding-demo",
+   "https://openai.com/business/learn/pr-scans-demo",
    "https://openai.com/index/the-silent-consensus",
    "https://openai.com/index/research-acceleration-jagged-frontier",
    "https://openai.com/business/customer-stories/sumitomo-life",
@@ -681,6 +686,7 @@
  "Uber Engineering": {
   "fails": 0,
   "seen": [
+   "https://www.uber.com/us/en/blog/ai-vibe-coding",
    "https://www.uber.com/us/en/blog/validating-production-failovers",
    "https://www.uber.com/us/en/blog/streamlining-the-airport-experience",
    "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills",
