@@ -33,7 +33,23 @@ PICK_THRESHOLD = 6             # minimum 0-10 score to be a pick
 AI_BATCH = 30                  # posts per API call
 AI_MAX_POSTS = 90              # beyond this, extras are keyword-scored
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-MODEL = os.environ.get("TRIAGE_MODEL", "claude-haiku-5-5")
+DEFAULT_MODELS = {"anthropic": "claude-haiku-5-5", "gemini": "gemini-3.1-flash-lite"}
+
+
+def provider():
+    """Which LLM API to use: TRIAGE_PROVIDER, else whichever key is configured."""
+    forced = os.environ.get("TRIAGE_PROVIDER", "").strip().lower()
+    if forced in DEFAULT_MODELS:
+        return forced
+    if os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        return "anthropic"
+    if os.environ.get("GEMINI_API_KEY", "").strip():
+        return "gemini"
+    return None
+
+
+def model_name():
+    return os.environ.get("TRIAGE_MODEL", "").strip() or DEFAULT_MODELS[provider() or "anthropic"]
 
 
 # ----------------------------------------------------------------------------- fetching
@@ -223,18 +239,37 @@ def api_call(system, user):
     fake = os.environ.get("TRIAGE_FAKE_RESPONSE")  # test hook: path to a canned reply
     if fake:
         return open(fake).read()
-    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    prov = provider()
+    if prov is None:
+        raise RuntimeError("no ANTHROPIC_API_KEY or GEMINI_API_KEY configured")
+    if prov == "anthropic":
+        key = os.environ["ANTHROPIC_API_KEY"].strip()
+        body = json.dumps({"model": model_name(), "max_tokens": 4000, "system": system,
+                           "messages": [{"role": "user", "content": user}]}).encode()
+        req = urllib.request.Request(
+            "https://api.anthropic.com/v1/messages", data=body, method="POST",
+            headers={"x-api-key": key, "anthropic-version": "2023-06-01",
+                     "content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=90) as r:
+            data = json.loads(r.read().decode())
+        return "".join(b.get("text", "") for b in data.get("content", [])
+                       if b.get("type") == "text")
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
-        raise RuntimeError("no ANTHROPIC_API_KEY configured")
-    body = json.dumps({"model": MODEL, "max_tokens": 4000, "system": system,
-                       "messages": [{"role": "user", "content": user}]}).encode()
+        raise RuntimeError("TRIAGE_PROVIDER=gemini but GEMINI_API_KEY is empty")
+    body = json.dumps({
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
+    }).encode()
     req = urllib.request.Request(
-        "https://api.anthropic.com/v1/messages", data=body, method="POST",
-        headers={"x-api-key": key, "anthropic-version": "2023-06-01",
-                 "content-type": "application/json"})
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model_name()}:generateContent",
+        data=body, method="POST",
+        headers={"x-goog-api-key": key, "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=90) as r:
         data = json.loads(r.read().decode())
-    return "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+    parts = (data.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
+    return "".join(p.get("text", "") for p in parts)
 
 
 INJECTION = re.compile(
@@ -282,7 +317,7 @@ def triage(posts):
         for i, r in res.items():
             posts[i].update(r)
         missed = len(ai_posts) - len(res)
-        note = f"AI triage ({MODEL})"
+        note = f"AI triage ({provider() or 'test'}: {model_name()})"
         flagged = 0
         for p in ai_posts:  # defence in depth: web text is untrusted
             if p["method"] == "ai" and INJECTION.search(p["title"] + " " + p["summary"]):
