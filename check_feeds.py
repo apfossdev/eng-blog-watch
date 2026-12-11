@@ -18,6 +18,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin
@@ -235,6 +237,30 @@ score it. Respond with ONLY a JSON array, one object per post, no prose:
 "angle": "<=20 words: a mini-blog angle he could write, or empty if score < 6"}]"""
 
 
+RETRY_CODES = {429, 500, 502, 503, 504}
+RETRY_DELAYS = (5, 20)   # seconds to wait before the 2nd and 3rd attempt
+
+
+def post_json(req, timeout=90):
+    """urlopen + JSON decode, retrying transient failures (overload, rate limit, network)."""
+    last = None
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRY_CODES:
+                raise
+            last = e
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            last = e
+        if attempt < len(RETRY_DELAYS):
+            print(f"[RETRY] AI call failed ({type(last).__name__}: {last}); "
+                  f"retrying in {RETRY_DELAYS[attempt]}s", file=sys.stderr)
+            time.sleep(RETRY_DELAYS[attempt])
+    raise last
+
+
 def api_call(system, user):
     fake = os.environ.get("TRIAGE_FAKE_RESPONSE")  # test hook: path to a canned reply
     if fake:
@@ -250,8 +276,7 @@ def api_call(system, user):
             "https://api.anthropic.com/v1/messages", data=body, method="POST",
             headers={"x-api-key": key, "anthropic-version": "2023-06-01",
                      "content-type": "application/json"})
-        with urllib.request.urlopen(req, timeout=90) as r:
-            data = json.loads(r.read().decode())
+        data = post_json(req)
         return "".join(b.get("text", "") for b in data.get("content", [])
                        if b.get("type") == "text")
     key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -266,8 +291,7 @@ def api_call(system, user):
         f"https://generativelanguage.googleapis.com/v1beta/models/{model_name()}:generateContent",
         data=body, method="POST",
         headers={"x-goog-api-key": key, "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        data = json.loads(r.read().decode())
+    data = post_json(req)
     parts = (data.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
     return "".join(p.get("text", "") for p in parts)
 
