@@ -41,6 +41,7 @@
  "Cloudflare Blog": {
   "fails": 0,
   "seen": [
+   "https://blog.cloudflare.com/pq-your-domain/",
    "https://blog.cloudflare.com/open-sourcing-infire/",
    "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
    "https://blog.cloudflare.com/introducing-cloud-workload-security/",
@@ -194,6 +195,7 @@
  "Netflix TechBlog": {
   "fails": 0,
   "seen": [
+   "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/engineering-ai-discover-e244944cdc38?source=rss----2615bd06b42e---4",
@@ -210,6 +212,8 @@
  "OpenAI News": {
   "fails": 0,
   "seen": [
+   "https://openai.com/index/introducing-gpt-6-3-astra",
+   "https://openai.com/business/customer-stories/mozilla-firefox-security",
    "https://openai.com/index/investing-in-san-francisco-housing",
    "https://openai.com/index/honoring-human-rights-defenders",
    "https://openai.com/policies/au-privacy-information",
@@ -250,22 +254,22 @@
    "https://openai.com/business/customer-stories/hebbia",
    "https://openai.com/index/introducing-medchembench",
    "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
-   "https://openai.com/business/learn/pr-scans-demo",
    "https://openai.com/business/learn/codex-security-plugin-demo",
    "https://openai.com/business/learn/deploying-daybreak-red",
    "https://openai.com/business/learn/daybreak-blue-onboarding-demo",
+   "https://openai.com/business/learn/pr-scans-demo",
    "https://openai.com/index/the-silent-consensus",
    "https://openai.com/index/research-acceleration-jagged-frontier",
    "https://openai.com/business/customer-stories/sumitomo-life",
    "https://openai.com/index/inside-the-codex-sandbox",
    "https://openai.com/index/managing-frontier-ai-risk",
-   "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership",
    "https://openai.com/index/advancing-chip-design-with-our-models",
+   "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership",
    "https://openai.com/index/introducing-gpt-6-2-astra-sol",
    "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
    "https://openai.com/index/introducing-chatgpt-for-sales",
-   "https://openai.com/index/introducing-openai-for-chile",
    "https://openai.com/index/astra-law-6-2",
+   "https://openai.com/index/introducing-openai-for-chile",
    "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
    "https://openai.com/index/strengthening-online-child-safety",
    "https://openai.com/index/science-at-the-frontier",
@@ -550,6 +554,7 @@
  "Stripe Dev Blog": {
   "fails": 0,
   "seen": [
+   "https://stripe.dev/blog/billing-customizations-change-how-stripe-creates-invoices",
    "https://stripe.dev/blog/transcending-borders-stripes-global-money-management-platform",
    "https://stripe.dev/blog/learning-from-explanations",
    "https://stripe.dev/blog/stripe-integration-evals-methodology",
