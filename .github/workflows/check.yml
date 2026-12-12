@@ -54,7 +54,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          url=$(gh issue create --title "$(cat digest_title.txt)" --body-file digest.md)
+          # Two triggers can fire on one day (scheduled task + GitHub cron). If today's digest
+          # already exists and this run found nothing new, don't send a duplicate email.
+          d=$(TZ=Asia/Kolkata date +'%a %d %b')
+          title="$(cat digest_title.txt)"
+          case "$title" in
+            *"nothing new"*)
+              n=$(gh issue list --state all --limit 30 --json title \
+                  --jq "[.[]|select(.title|startswith(\"📬 Infra digest $d\"))]|length")
+              if [ "${n:-0}" != "0" ]; then
+                echo "Digest for $d already sent; skipping duplicate heartbeat"
+                exit 0
+              fi ;;
+          esac
+          url=$(gh issue create --title "$title" --body-file digest.md)
           echo "Created $url"
           # Digests with no picks are just a heartbeat: close them right away (email still sent).
           if [ "$(cat digest_picks.txt)" = "0" ]; then
