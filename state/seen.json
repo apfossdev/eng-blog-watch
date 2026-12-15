@@ -102,6 +102,7 @@
  "GitHub Engineering (Infrastructure)": {
   "fails": 0,
   "seen": [
+   "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
    "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
    "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
    "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
@@ -199,6 +200,8 @@
  "Netflix TechBlog": {
   "fails": 0,
   "seen": [
+   "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
+   "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da?source=rss----2615bd06b42e---4",
@@ -216,12 +219,17 @@
  "OpenAI News": {
   "fails": 0,
   "seen": [
+   "https://openai.com/index/the-judgement-bubble",
+   "https://openai.com/index/dynamic-weird-machine-programming",
+   "https://openai.com/index/enterprise-ai-in-2027",
+   "https://openai.com/business/customer-stories/meesho-code-review-codex",
    "https://openai.com/index/norad-tracks-santa-2026",
    "https://openai.com/index/meet-skydive",
    "https://openai.com/index/preserving-human-understanding",
    "https://openai.com/index/is-insurance-the-answer",
-   "https://openai.com/business/customer-stories/mixi-codex",
+   "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
    "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+   "https://openai.com/business/customer-stories/mixi-codex",
    "https://openai.com/index/introducing-gpt-6-3-astra",
    "https://openai.com/business/customer-stories/mozilla-firefox-security",
    "https://openai.com/index/investing-in-san-francisco-housing",
@@ -253,8 +261,8 @@
    "https://openai.com/business/customer-stories/smart-biz-it-dots",
    "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
    "https://openai.com/index/searching-for-distant-planets-with-astra",
-   "https://openai.com/business/customer-stories/intentful-dots",
    "https://openai.com/business/customer-stories/clay-plugins-openai",
+   "https://openai.com/business/customer-stories/intentful-dots",
    "https://openai.com/business/customer-stories/ifood",
    "https://openai.com/index/introducing-shirudo",
    "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
@@ -265,8 +273,8 @@
    "https://openai.com/index/introducing-medchembench",
    "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
    "https://openai.com/business/learn/pr-scans-demo",
-   "https://openai.com/business/learn/deploying-daybreak-red",
    "https://openai.com/business/learn/codex-security-plugin-demo",
+   "https://openai.com/business/learn/deploying-daybreak-red",
    "https://openai.com/business/learn/daybreak-blue-onboarding-demo",
    "https://openai.com/index/the-silent-consensus",
    "https://openai.com/business/customer-stories/sumitomo-life",
@@ -702,6 +710,7 @@
  "Uber Engineering": {
   "fails": 0,
   "seen": [
+   "https://www.uber.com/us/en/blog/scaling-workload-authentication",
    "https://www.uber.com/us/en/blog/uber-data-lake",
    "https://www.uber.com/us/en/blog/ai-vibe-coding",
    "https://www.uber.com/us/en/blog/validating-production-failovers",
