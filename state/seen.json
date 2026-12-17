@@ -83,6 +83,7 @@
  "Engineering at Meta": {
   "fails": 0,
   "seen": [
+   "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
    "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
    "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/",
    "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
@@ -718,7 +719,6 @@
   "fails": 0,
   "seen": [
    "https://www.uber.com/us/en/blog/uber-swe-benchmark",
-   "https://www.uber.com/us/en/blog/scaling-workload-authentication",
    "https://www.uber.com/us/en/blog/uber-data-lake",
    "https://www.uber.com/us/en/blog/ai-vibe-coding",
    "https://www.uber.com/us/en/blog/validating-production-failovers",
@@ -730,6 +730,7 @@
    "https://www.uber.com/us/en/blog/uber-benchmarking-quanton",
    "https://www.uber.com/us/en/blog/designing-ads-marketplace",
    "https://www.uber.com/us/en/blog/high-performance-search-platform",
+   "https://www.uber.com/us/en/blog/scaling-workload-authentication",
    "https://www.uber.com/us/en/blog/uber-announce-work",
    "https://www.uber.com/us/en/blog/translations-at-scale",
    "https://www.uber.com/us/en/blog/diverse-server-fleet",
