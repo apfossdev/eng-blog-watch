@@ -41,6 +41,7 @@
  "Cloudflare Blog": {
   "fails": 0,
   "seen": [
+   "https://blog.cloudflare.com/bgp-during-rpki-outage/",
    "https://blog.cloudflare.com/radar-2026-year-in-review/",
    "https://blog.cloudflare.com/oidc-workers-bindings/",
    "https://blog.cloudflare.com/crawler-waste-freshness/",
@@ -106,6 +107,7 @@
  "GitHub Engineering (Infrastructure)": {
   "fails": 0,
   "seen": [
+   "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
    "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
    "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
    "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
@@ -225,6 +227,12 @@
  "OpenAI News": {
   "fails": 0,
   "seen": [
+   "https://openai.com/index/human-oversight-of-ai-research",
+   "https://openai.com/index/how-we-built-intelligent-ui",
+   "https://openai.com/index/introducing-gpt-live-1-2",
+   "https://openai.com/index/faster-inference-with-etched",
+   "https://openai.com/index/market-beyond-your-means",
+   "https://openai.com/business/customer-stories/qodo",
    "https://openai.com/index/global-post-election-report",
    "https://openai.com/business/customer-stories/perfectted",
    "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
@@ -272,8 +280,8 @@
    "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
    "https://openai.com/index/searching-for-distant-planets-with-astra",
    "https://openai.com/business/customer-stories/clay-plugins-openai",
-   "https://openai.com/business/customer-stories/ifood",
    "https://openai.com/business/customer-stories/intentful-dots",
+   "https://openai.com/business/customer-stories/ifood",
    "https://openai.com/index/introducing-shirudo",
    "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
    "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
@@ -721,6 +729,7 @@
  "Uber Engineering": {
   "fails": 0,
   "seen": [
+   "https://www.uber.com/us/en/blog/service-to-service-authorization",
    "https://www.uber.com/us/en/blog/uber-swe-benchmark",
    "https://www.uber.com/us/en/blog/scaling-workload-authentication",
    "https://www.uber.com/us/en/blog/uber-data-lake",
