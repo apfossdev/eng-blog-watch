@@ -41,6 +41,7 @@
  "Cloudflare Blog": {
   "fails": 0,
   "seen": [
+   "https://blog.cloudflare.com/global-rate-limiting/",
    "https://blog.cloudflare.com/bgp-during-rpki-outage/",
    "https://blog.cloudflare.com/radar-2026-year-in-review/",
    "https://blog.cloudflare.com/oidc-workers-bindings/",
@@ -84,6 +85,7 @@
  "Engineering at Meta": {
   "fails": 0,
   "seen": [
+   "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
    "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
    "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
    "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/",
@@ -107,6 +109,8 @@
  "GitHub Engineering (Infrastructure)": {
   "fails": 0,
   "seen": [
+   "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+   "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
    "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
    "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
    "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
@@ -208,6 +212,7 @@
  "Netflix TechBlog": {
   "fails": 0,
   "seen": [
+   "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a?source=rss----2615bd06b42e---4",
@@ -228,13 +233,17 @@
  "OpenAI News": {
   "fails": 0,
   "seen": [
+   "https://openai.com/index/voyager",
+   "https://openai.com/index/gpt-ada-physics",
+   "https://openai.com/index/next-generation-game-development",
+   "https://openai.com/index/introducing-gpt-6-2-cyber",
    "https://openai.com/index/human-oversight-of-ai-research",
    "https://openai.com/index/how-we-built-intelligent-ui",
    "https://openai.com/index/introducing-gpt-live-1-2",
-   "https://openai.com/business/customer-stories/abundance-wealth-counselors",
-   "https://openai.com/business/customer-stories/qodo",
    "https://openai.com/index/market-beyond-your-means",
+   "https://openai.com/business/customer-stories/qodo",
    "https://openai.com/index/faster-inference-with-etched",
+   "https://openai.com/business/customer-stories/abundance-wealth-counselors",
    "https://openai.com/index/global-post-election-report",
    "https://openai.com/business/customer-stories/perfectted",
    "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
@@ -247,15 +256,16 @@
    "https://openai.com/index/meet-skydive",
    "https://openai.com/index/preserving-human-understanding",
    "https://openai.com/index/is-insurance-the-answer",
+   "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
    "https://openai.com/business/customer-stories/mixi-codex",
    "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
-   "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
    "https://openai.com/index/introducing-gpt-6-3-astra",
    "https://openai.com/business/customer-stories/mozilla-firefox-security",
    "https://openai.com/index/investing-in-san-francisco-housing",
    "https://openai.com/index/honoring-human-rights-defenders",
    "https://openai.com/policies/au-privacy-information",
    "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+   "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
    "https://openai.com/index/violence-interventions-in-chatgpt",
    "https://openai.com/index/mazda-openai-automotive-design-astra",
    "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
@@ -282,8 +292,8 @@
    "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
    "https://openai.com/index/searching-for-distant-planets-with-astra",
    "https://openai.com/business/customer-stories/ifood",
-   "https://openai.com/business/customer-stories/clay-plugins-openai",
    "https://openai.com/business/customer-stories/intentful-dots",
+   "https://openai.com/business/customer-stories/clay-plugins-openai",
    "https://openai.com/index/introducing-shirudo",
    "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
    "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
@@ -731,6 +741,7 @@
  "Uber Engineering": {
   "fails": 0,
   "seen": [
+   "https://www.uber.com/us/en/blog/hidden-llm-backdoors",
    "https://www.uber.com/us/en/blog/service-to-service-authorization",
    "https://www.uber.com/us/en/blog/uber-swe-benchmark",
    "https://www.uber.com/us/en/blog/scaling-workload-authentication",
