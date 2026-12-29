@@ -89,6 +89,7 @@
  "Engineering at Meta": {
   "fails": 0,
   "seen": [
+   "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
    "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
    "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
    "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
@@ -113,6 +114,7 @@
  "GitHub Engineering (Infrastructure)": {
   "fails": 0,
   "seen": [
+   "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
    "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
    "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
    "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
@@ -218,6 +220,7 @@
  "Netflix TechBlog": {
   "fails": 0,
   "seen": [
+   "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4",
    "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
